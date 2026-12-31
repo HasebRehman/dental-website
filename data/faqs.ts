@@ -3,12 +3,15 @@ export interface FAQItem {
   question: string;
   answer: string;
   category: "appointments" | "treatments";
+  /** Other words people search for, not shown on the page */
+  keywords?: string;
 }
 
 export const faqsData: FAQItem[] = [
   // Appointments Tab
   {
     id: "faq-a1",
+    keywords: "book booking",
     category: "appointments",
     question: "How do I schedule an appointment at Illinois Family Dentistry?",
     answer:
@@ -16,6 +19,7 @@ export const faqsData: FAQItem[] = [
   },
   {
     id: "faq-a2",
+    keywords: "urgent pain toothache broken",
     category: "appointments",
     question: "Do you accept same-day emergency dental appointments?",
     answer:
@@ -23,6 +27,7 @@ export const faqsData: FAQItem[] = [
   },
   {
     id: "faq-a3",
+    keywords: "coverage",
     category: "appointments",
     question: "What insurance plans do you accept?",
     answer:
@@ -30,6 +35,7 @@ export const faqsData: FAQItem[] = [
   },
   {
     id: "faq-a4",
+    keywords: "kids kid child teens",
     category: "appointments",
     question: "Do you accept Medicaid and CHIP for children?",
     answer:
@@ -37,6 +43,7 @@ export const faqsData: FAQItem[] = [
   },
   {
     id: "faq-a5",
+    keywords: "payment cost price",
     category: "appointments",
     question: "What financing options are available if I don't have dental insurance?",
     answer:
@@ -44,6 +51,7 @@ export const faqsData: FAQItem[] = [
   },
   {
     id: "faq-a6",
+    keywords: "paperwork documents",
     category: "appointments",
     question: "What should I bring to my first dental visit?",
     answer:
@@ -51,6 +59,7 @@ export const faqsData: FAQItem[] = [
   },
   {
     id: "faq-a7",
+    keywords: "hours open time weekend",
     category: "appointments",
     question: "Are evening or Saturday appointments available?",
     answer:
@@ -60,6 +69,7 @@ export const faqsData: FAQItem[] = [
   // Treatments Tab
   {
     id: "faq-t1",
+    keywords: "checkup x-ray",
     category: "treatments",
     question: "What is included in a routine dental exam and cleaning?",
     answer:
@@ -67,6 +77,7 @@ export const faqsData: FAQItem[] = [
   },
   {
     id: "faq-t2",
+    keywords: "kids kid children pediatric",
     category: "treatments",
     question: "How often should my child visit the dentist?",
     answer:
@@ -74,6 +85,7 @@ export const faqsData: FAQItem[] = [
   },
   {
     id: "faq-t3",
+    keywords: "braces straighten",
     category: "treatments",
     question: "What is Invisalign® and how does it work?",
     answer:
@@ -81,6 +93,7 @@ export const faqsData: FAQItem[] = [
   },
   {
     id: "faq-t4",
+    keywords: "pain",
     category: "treatments",
     question: "Does root canal therapy hurt?",
     answer:
@@ -88,6 +101,7 @@ export const faqsData: FAQItem[] = [
   },
   {
     id: "faq-t5",
+    keywords: "cavity white",
     category: "treatments",
     question: "What are tooth-colored composite fillings?",
     answer:
@@ -102,6 +116,7 @@ export const faqsData: FAQItem[] = [
   },
   {
     id: "faq-t7",
+    keywords: "bleaching",
     category: "treatments",
     question: "What teeth whitening options do you offer?",
     answer:
@@ -109,6 +124,7 @@ export const faqsData: FAQItem[] = [
   },
   {
     id: "faq-t8",
+    keywords: "implants",
     category: "treatments",
     question: "What are my options for replacing missing teeth?",
     answer:

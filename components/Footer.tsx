@@ -34,7 +34,7 @@ export default function Footer() {
   return (
     <footer className="bg-[#0B2545] text-[#FFFFFF] pt-16 pb-8 border-t border-[#1E3A8A]">
       <div className="max-w-[1700px] mx-auto px-6 md:px-12 xl:px-16 2xl:px-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#FFFFFF]/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-6 2xl:gap-10 pb-12 border-b border-[#FFFFFF]/10">
           
           {/* Column 1: Brand & Socials */}
           <div className="lg:col-span-1 space-y-4">
@@ -68,10 +68,10 @@ export default function Footer() {
 
           {/* Column 2: Quick Links */}
           <div>
-            <h3 className="font-sans text-xs uppercase font-extrabold tracking-widest text-[#93C5FD] mb-4">
+            <h3 className="font-sans text-xs uppercase font-extrabold tracking-widest text-[#93C5FD] mb-5">
               QUICK LINKS
             </h3>
-            <ul className="space-y-2.5 font-sans text-xs text-[#CBD5E1]">
+            <ul className="space-y-3.5 font-sans text-xs text-[#CBD5E1]">
               <li><Link href="/" className="hover:text-[#FFFFFF] transition-colors">Home</Link></li>
               <li><Link href="/meet-the-team" className="hover:text-[#FFFFFF] transition-colors">About Us</Link></li>
               <li><Link href="/services" className="hover:text-[#FFFFFF] transition-colors">Services</Link></li>
@@ -83,10 +83,10 @@ export default function Footer() {
 
           {/* Column 3: Our Services */}
           <div>
-            <h3 className="font-sans text-xs uppercase font-extrabold tracking-widest text-[#93C5FD] mb-4">
+            <h3 className="font-sans text-xs uppercase font-extrabold tracking-widest text-[#93C5FD] mb-5">
               OUR SERVICES
             </h3>
-            <ul className="space-y-2.5 font-sans text-xs text-[#CBD5E1]">
+            <ul className="space-y-3.5 font-sans text-xs text-[#CBD5E1]">
               <li><Link href="/services" className="hover:text-[#FFFFFF] transition-colors">Dental Cleanings</Link></li>
               <li><Link href="/services" className="hover:text-[#FFFFFF] transition-colors">Cosmetic Dentistry</Link></li>
               <li><Link href="/services" className="hover:text-[#FFFFFF] transition-colors">Dental Implants</Link></li>
@@ -98,10 +98,10 @@ export default function Footer() {
 
           {/* Column 4: For Patients */}
           <div>
-            <h3 className="font-sans text-xs uppercase font-extrabold tracking-widest text-[#93C5FD] mb-4">
+            <h3 className="font-sans text-xs uppercase font-extrabold tracking-widest text-[#93C5FD] mb-5">
               FOR PATIENTS
             </h3>
-            <ul className="space-y-2.5 font-sans text-xs text-[#CBD5E1]">
+            <ul className="space-y-3.5 font-sans text-xs text-[#CBD5E1]">
               <li><Link href="/contact" className="hover:text-[#FFFFFF] transition-colors">New Patients</Link></li>
               <li><Link href="/financial-info" className="hover:text-[#FFFFFF] transition-colors">Insurance & Payments</Link></li>
               <li><Link href="/faqs" className="hover:text-[#FFFFFF] transition-colors">Patient Forms</Link></li>
@@ -111,11 +111,11 @@ export default function Footer() {
           </div>
 
           {/* Column 5: Contact Us */}
-          <div className="space-y-4">
-            <h3 className="font-sans text-xs uppercase font-extrabold tracking-widest text-[#93C5FD] mb-4">
+          <div>
+            <h3 className="font-sans text-xs uppercase font-extrabold tracking-widest text-[#93C5FD] mb-5">
               CONTACT US
             </h3>
-            <ul className="space-y-3 font-sans text-xs text-[#CBD5E1]">
+            <ul className="space-y-4 font-sans text-xs text-[#CBD5E1]">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#FF7A00] shrink-0 mt-0.5" />
                 <span>2300 W Illinois Ave, Dallas, TX 75224</span>
@@ -126,13 +126,13 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#FF7A00] shrink-0" />
-                <a href={`mailto:${siteData.email}`} className="hover:text-[#FFFFFF] transition-colors">info@illinoisdentistrydallas.com</a>
+                <a href={`mailto:${siteData.email}`} className="min-w-0 [overflow-wrap:anywhere] hover:text-[#FFFFFF] transition-colors">info@<wbr />illinoisdentistrydallas.com</a>
               </li>
             </ul>
 
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#FF7A00] text-[#FFFFFF] text-xs font-extrabold tracking-wide hover:bg-[#1B69B6] transition-colors shadow-md w-full"
+              className="mt-7 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#FF7A00] text-[#FFFFFF] text-xs font-extrabold tracking-wide hover:bg-[#1B69B6] transition-colors shadow-md w-full"
             >
               <span>Book Appointment</span>
               <ArrowRight className="w-4 h-4" />
@@ -148,9 +148,8 @@ export default function Footer() {
           </div>
 
           <div className="flex items-center gap-6">
-            <Link href="/faqs" className="hover:text-[#FFFFFF] transition-colors">Privacy Policy</Link>
-            <Link href="/faqs" className="hover:text-[#FFFFFF] transition-colors">Terms of Service</Link>
-            <Link href="/faqs" className="hover:text-[#FFFFFF] transition-colors">Sitemap</Link>
+            <Link href="/privacy-policy" className="hover:text-[#FFFFFF] transition-colors">Privacy Policy</Link>
+            <Link href="/terms-of-service" className="hover:text-[#FFFFFF] transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>

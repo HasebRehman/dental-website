@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit, Plus_Jakarta_Sans, Alex_Brush } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/Navbar";
 import SmoothScroll from "@/components/SmoothScroll";
 import { siteData } from "@/data/siteData";
 
@@ -113,7 +114,10 @@ export default function RootLayout({
         />
       </head>
       <body suppressHydrationWarning>
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          <Navbar />
+          {children}
+        </SmoothScroll>
       </body>
     </html>
   );

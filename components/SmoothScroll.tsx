@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { setSmoothScroller } from "@/lib/smoothScroll";
 
 export default function SmoothScroll({
   children,
@@ -34,6 +35,8 @@ export default function SmoothScroll({
       infinite: false,
     });
 
+    setSmoothScroller(lenis);
+
     // Synchronize Lenis scrolling with GSAP ScrollTrigger
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -49,6 +52,7 @@ export default function SmoothScroll({
 
     return () => {
       gsap.ticker.remove(updateTicker);
+      setSmoothScroller(null);
       lenis.destroy();
     };
   }, []);

@@ -1,4 +1,3 @@
-import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import TrustMarquee from "@/components/TrustMarquee";
 import Services from "@/components/Services";
@@ -14,7 +13,6 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#FFFFFF] text-[#000000] relative">
-      <Navbar />
       <Hero />
       <TrustMarquee />
       <Services />

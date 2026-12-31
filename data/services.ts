@@ -23,7 +23,7 @@ export const servicesData: ServiceItem[] = [
       "Oral Cancer & Cavity Screenings",
       "Fluoride & Preventive Sealants",
     ],
-    image: "/img/img-1.jpg",
+    image: "/img/off-6.jpg",
     accent: "#00A8E8",
   },
   {
@@ -55,7 +55,7 @@ export const servicesData: ServiceItem[] = [
       "Periodontal Maintenance",
       "Laser & Gentle Gum Therapy",
     ],
-    image: "/img/img-3.jpg",
+    image: "/img/team.jpg",
     accent: "#00A8E8",
   },
   {
@@ -71,7 +71,7 @@ export const servicesData: ServiceItem[] = [
       "Durable & Mercury-Free",
       "Preserves Healthy Tooth Structure",
     ],
-    image: "/img/img-4.jpg",
+    image: "/img/off-4.jpg",
     accent: "#0F2C59",
   },
   {
@@ -87,7 +87,7 @@ export const servicesData: ServiceItem[] = [
       "Full Chewing Function Restoration",
       "Long-Lasting Aesthetic Protection",
     ],
-    image: "/img/img-1.jpg",
+    image: "/img/off-1.jpg",
     accent: "#FF6B00",
   },
   {
@@ -103,7 +103,7 @@ export const servicesData: ServiceItem[] = [
       "Safe, Effective & Comfortable",
       "Long-Lasting Stain Removal",
     ],
-    image: "/img/img-3.jpg",
+    image: "/img/img-4.jpg",
     accent: "#00A8E8",
   },
   {
@@ -119,7 +119,7 @@ export const servicesData: ServiceItem[] = [
       "Infection Control & Sealing",
       "Saves Your Natural Tooth",
     ],
-    image: "/img/img-2.jpg",
+    image: "/img/img-1.jpg",
     accent: "#0F2C59",
   },
   {
@@ -135,7 +135,7 @@ export const servicesData: ServiceItem[] = [
       "No Metal Brackets or Wires",
       "Custom Digital Treatment Plan",
     ],
-    image: "/img/img-4.jpg",
+    image: "/img/img-3.jpg",
     accent: "#FF6B00",
   },
   {
@@ -151,7 +151,7 @@ export const servicesData: ServiceItem[] = [
       "Immediate Toothache Relief",
       "Urgent Care Protocol",
     ],
-    image: "/img/img-1.jpg",
+    image: "/img/off-3.jpg",
     accent: "#FF6B00",
   },
   {
@@ -167,7 +167,7 @@ export const servicesData: ServiceItem[] = [
       "Functional Chewing Ability",
       "Natural Smile Enhancement",
     ],
-    image: "/img/img-3.jpg",
+    image: "/img/off-2.jpg",
     accent: "#00A8E8",
   },
 ];

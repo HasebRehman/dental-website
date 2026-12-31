@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import { useState, useEffect, useSyncExternalStore } from "react";
+import { motion } from "framer-motion";
+import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 
 const patientReviews = [
   {
@@ -49,24 +49,36 @@ const patientReviews = [
   },
 ];
 
-export default function Testimonials() {
-  const [activeIndex, setActiveIndex] = useState(0);
+// Phones show one review at a time; wider screens show three
+const phoneQuery = "(max-width: 639px)";
+const subscribeToPhone = (onChange: () => void) => {
+  const media = window.matchMedia(phoneQuery);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+};
 
-  // Auto-rotate every 4 seconds
+export default function Testimonials() {
+  const isPhone = useSyncExternalStore(subscribeToPhone, () => window.matchMedia(phoneQuery).matches, () => false);
+  const [slide, setActiveIndex] = useState(0);
+  const perPage = isPhone ? 1 : 3;
+  const totalPages = Math.ceil(patientReviews.length / perPage);
+  // Stays in range when the screen is rotated or resized
+  const activeIndex = slide % totalPages;
+
+  // Auto-rotate 4 seconds after the last slide change (manual or automatic)
   useEffect(() => {
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % Math.ceil(patientReviews.length / 3));
+      setActiveIndex((prev) => (prev + 1) % totalPages);
     }, 4000);
     return () => clearInterval(timer);
-  }, []);
+  }, [activeIndex, totalPages]);
 
-  const totalPages = Math.ceil(patientReviews.length / 3);
-  const currentReviews = patientReviews.slice(activeIndex * 3, activeIndex * 3 + 3);
+  const pages = Array.from({ length: totalPages }, (_, i) => patientReviews.slice(i * perPage, (i + 1) * perPage));
 
   return (
     <section id="testimonials" className="py-10 md:py-28 bg-[#FFFFFF] text-[#000000] border-t border-[#E2E8F0] overflow-hidden">
       <div className="max-w-[1700px] mx-auto px-6 md:px-12 xl:px-16 2xl:px-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           {/* Left Column (4 cols) */}
           <motion.div
@@ -82,10 +94,6 @@ export default function Testimonials() {
             </h2>
 
             <div className="flex items-center gap-3">
-              <div className="w-16 h-16 rounded-2xl bg-[#EBF3FF] border border-[#1B69B6]/20 flex items-center justify-center text-[#1B69B6] shadow-xs">
-                <Quote className="w-8 h-8 fill-[#1B69B6]" />
-              </div>
-
               {/* Prev / Next Manual Navigation Arrows */}
               <div className="flex items-center gap-2">
                 <button
@@ -107,17 +115,25 @@ export default function Testimonials() {
           </motion.div>
 
           {/* Right Column: Animated Auto-Rotating 3-Card Carousel (8 cols) */}
+          {/* All pages share one grid cell, so the section keeps the tallest page's height and never jumps */}
           <div className="lg:col-span-8">
-            <AnimatePresence mode="wait">
+          <div className="grid">
+            {pages.map((reviews, pageIndex) => {
+              const isActive = pageIndex === activeIndex;
+              return (
               <motion.div
-                key={activeIndex}
-                initial={{ opacity: 0, x: 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -40 }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+                key={pageIndex}
+                initial={false}
+                animate={
+                  isActive
+                    ? { opacity: 1, x: 0, visibility: "visible" }
+                    : { opacity: 0, x: pageIndex < activeIndex ? -40 : 40, transitionEnd: { visibility: "hidden" } }
+                }
+                transition={isActive ? { duration: 0.5, delay: 0.2, ease: "easeOut", visibility: { duration: 0 } } : { duration: 0.3, ease: "easeOut" }}
+                aria-hidden={!isActive}
+                className="[grid-area:1/1] min-w-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
               >
-                {currentReviews.map((review) => (
+                {reviews.map((review) => (
                   <div
                     key={review.id}
                     className="bg-[#F8FAFC] rounded-2xl p-5 border border-[#E2E8F0] shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow"
@@ -165,25 +181,27 @@ export default function Testimonials() {
                   </div>
                 ))}
               </motion.div>
-            </AnimatePresence>
+              );
+            })}
           </div>
 
-        </div>
+          {/* Interactive Clickable Carousel Dots */}
+          <div className="flex items-center justify-center gap-2 mt-8">
+            {Array.from({ length: totalPages }).map((_, i) => (
+              <button
+                key={i}
+                onClick={() => setActiveIndex(i)}
+                className={`transition-all duration-300 rounded-full cursor-pointer ${
+                  activeIndex === i
+                    ? "w-8 h-2.5 bg-[#1B69B6]"
+                    : "w-2.5 h-2.5 bg-[#CBD5E1] hover:bg-[#1B69B6]/50"
+                }`}
+                aria-label={`Go to slide ${i + 1}`}
+              />
+            ))}
+          </div>
+          </div>
 
-        {/* Interactive Clickable Carousel Dots */}
-        <div className="flex items-center justify-center gap-2 mt-8">
-          {Array.from({ length: totalPages }).map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setActiveIndex(i)}
-              className={`transition-all duration-300 rounded-full cursor-pointer ${
-                activeIndex === i
-                  ? "w-8 h-2.5 bg-[#1B69B6]"
-                  : "w-2.5 h-2.5 bg-[#CBD5E1] hover:bg-[#1B69B6]/50"
-              }`}
-              aria-label={`Go to slide ${i + 1}`}
-            />
-          ))}
         </div>
       </div>
     </section>

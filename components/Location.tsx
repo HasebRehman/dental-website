@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, ArrowRight, CheckCircle2 } from "lucide-react";
+import DatePicker from "@/components/DatePicker";
+import FormSelect from "@/components/FormSelect";
 import { siteData } from "@/data/siteData";
 
 export default function Location() {
@@ -11,7 +13,7 @@ export default function Location() {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    reason: "General Exam & Cleaning",
+    reason: "",
     date: "",
     notes: "",
   });
@@ -32,14 +34,14 @@ export default function Location() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.65 }}
-            className="lg:col-span-6 bg-[#F0F6FF] rounded-3xl p-8 sm:p-10 border border-[#1B69B6]/20 shadow-md relative overflow-hidden flex flex-col justify-between"
+            className="lg:col-span-12 xl:col-span-6 bg-[#F0F6FF] rounded-3xl px-4 py-8 sm:p-10 border border-[#1B69B6]/20 shadow-md relative z-10 flex flex-col justify-between"
           >
             {/* Faint Tooth Watermark in Top Right */}
             <div className="absolute top-4 right-4 text-[#1B69B6]/10 text-8xl font-black pointer-events-none select-none">
               🦷
             </div>
 
-            <div>
+            <div className="flex-1 flex flex-col">
               <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#1B69B6] block mb-2">
                 READY FOR A BRIGHTER,
               </span>
@@ -67,7 +69,7 @@ export default function Location() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4 font-sans">
+                <form onSubmit={handleSubmit} className="flex-1 flex flex-col gap-4 font-sans">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <input
                       type="text"
@@ -75,7 +77,7 @@ export default function Location() {
                       placeholder="Full Name"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] text-xs text-[#0B2545] focus:outline-none focus:ring-2 focus:ring-[#1B69B6]"
+                      className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] text-xs text-[#0B2545] focus:outline-none focus:border-[#1B69B6]"
                     />
                     <input
                       type="tel"
@@ -83,38 +85,41 @@ export default function Location() {
                       placeholder="Phone Number"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] text-xs text-[#0B2545] focus:outline-none focus:ring-2 focus:ring-[#1B69B6]"
+                      className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] text-xs text-[#0B2545] focus:outline-none focus:border-[#1B69B6]"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <select
+                    <FormSelect
+                      label="Reason for visit"
+                      placeholder="Reason for Visit"
                       value={formData.reason}
-                      onChange={(e) => setFormData({ ...formData, reason: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] text-xs text-[#0B2545] focus:outline-none focus:ring-2 focus:ring-[#1B69B6]"
-                    >
-                      <option value="General Exam & Cleaning">Reason for Visit</option>
-                      <option value="General Checkup">Dental Cleanings</option>
-                      <option value="Cosmetic Consultation">Cosmetic Dentistry</option>
-                      <option value="Emergency Care">Same-Day Emergency</option>
-                      <option value="Invisalign">Invisalign® Aligners</option>
-                    </select>
+                      onChange={(reason) => setFormData({ ...formData, reason })}
+                      options={[
+                        { value: "General Checkup", label: "Dental Cleanings" },
+                        { value: "Cosmetic Consultation", label: "Cosmetic Dentistry" },
+                        { value: "Emergency Care", label: "Same-Day Emergency" },
+                        { value: "Invisalign", label: "Invisalign® Aligners" },
+                      ]}
+                      className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] text-xs text-[#0B2545] focus:outline-none focus:border-[#1B69B6]"
+                    />
 
-                    <input
-                      type="date"
+                    <DatePicker
+                      label="Preferred date"
+                      align="right"
                       value={formData.date}
-                      onChange={(e) => setFormData({ ...formData, date: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] text-xs text-[#0B2545] focus:outline-none focus:ring-2 focus:ring-[#1B69B6]"
+                      onChange={(date) => setFormData({ ...formData, date })}
+                      className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] text-xs text-[#0B2545] focus:outline-none focus:border-[#1B69B6]"
                     />
                   </div>
 
-                  <div>
+                  <div className="flex-1 flex flex-col">
                     <textarea
                       rows={3}
                       placeholder="Additional Notes or Questions (Optional)..."
                       value={formData.notes}
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] text-xs text-[#0B2545] focus:outline-none focus:ring-2 focus:ring-[#1B69B6]"
+                      className="w-full flex-1 resize-none px-4 py-3 rounded-xl bg-[#FFFFFF] border border-[#CBD5E1] text-xs text-[#0B2545] focus:outline-none focus:border-[#1B69B6]"
                     />
                   </div>
 
@@ -143,9 +148,9 @@ export default function Location() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.65, delay: 0.15 }}
-            className="lg:col-span-6 bg-[#FFFFFF] rounded-3xl p-8 sm:p-10 border border-[#E2E8F0] shadow-md flex flex-col justify-between"
+            className="lg:col-span-12 xl:col-span-6 bg-[#FFFFFF] rounded-3xl p-8 sm:p-10 border border-[#E2E8F0] shadow-md flex flex-col justify-between"
           >
-            <div>
+            <div className="flex-1 flex flex-col">
               <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#1B69B6] block mb-2">
                 OUR LOCATION
               </span>
@@ -156,7 +161,7 @@ export default function Location() {
                 Illinois & Hampton Plaza (Next to El Rancho Supermercado).
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+              <div className="flex-1 grid grid-cols-1 sm:grid-cols-[auto_minmax(0,1fr)] gap-6">
                 <ul className="space-y-4 font-sans text-xs text-[#334155]">
                   <li className="flex items-start gap-2.5">
                     <MapPin className="w-4 h-4 text-[#1B69B6] shrink-0 mt-0.5" />
@@ -170,7 +175,9 @@ export default function Location() {
                     <Phone className="w-4 h-4 text-[#1B69B6] shrink-0 mt-0.5" />
                     <div>
                       <div className="font-bold text-[#0B2545]">Phone</div>
-                      <div>469-809-1919</div>
+                      <a href={`tel:${siteData.phoneRaw}`} className="block break-all sm:break-normal hover:text-[#1B69B6] transition-colors">
+                        {siteData.phone}
+                      </a>
                     </div>
                   </li>
 
@@ -178,7 +185,9 @@ export default function Location() {
                     <Mail className="w-4 h-4 text-[#1B69B6] shrink-0 mt-0.5" />
                     <div>
                       <div className="font-bold text-[#0B2545]">Email</div>
-                      <div>info@illinoisdentistrydallas.com</div>
+                      <a href={`mailto:${siteData.email}`} className="block break-all sm:break-normal hover:text-[#1B69B6] transition-colors">
+                        {siteData.email}
+                      </a>
                     </div>
                   </li>
 
@@ -195,12 +204,11 @@ export default function Location() {
                 </ul>
 
                 {/* Interactive Map Embed */}
-                <div className="relative aspect-square w-full rounded-2xl overflow-hidden border border-[#E2E8F0] shadow-inner bg-[#EBF3FF]">
+                <div className="relative w-full min-h-[280px] rounded-2xl overflow-hidden border border-[#1B69B6]/20 shadow-md bg-[#EBF3FF]">
                   <iframe
                     title="Illinois Family Dentistry Location Map"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3356.568128362624!2d-96.8595085!3d32.7237085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864e99092892976b%3A0x6b306b9b3df92d4b!2s2300%20W%20Illinois%20Ave%2C%20Dallas%2C%20TX%2075224!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
-                    width="100%"
-                    height="100%"
+                    src="https://maps.google.com/maps?q=Illinois%20Family%20Dentistry%2C%202300%20W%20Illinois%20Ave%2C%20Dallas%2C%20TX%2075224&z=15&hl=en&output=embed"
+                    className="absolute inset-0 w-full h-full"
                     style={{ border: 0 }}
                     allowFullScreen
                     loading="lazy"
@@ -215,7 +223,7 @@ export default function Location() {
                 href={siteData.address.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FFFFFF] border border-[#1B69B6] text-[#1B69B6] text-xs font-extrabold tracking-wide hover:bg-[#1B69B6] hover:text-[#FFFFFF] transition-colors shadow-xs w-fit"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#FFFFFF] border border-[#1B69B6] text-[#1B69B6] text-xs font-extrabold tracking-wide hover:bg-[#1B69B6] hover:text-[#FFFFFF] transition-colors shadow-xs w-full sm:w-fit"
               >
                 <span>Get Directions</span>
                 <ArrowRight className="w-4 h-4" />

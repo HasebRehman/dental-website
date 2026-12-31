@@ -9,31 +9,31 @@ import { images } from "@/data/images";
 const showcaseServices = [
   {
     id: "cleanings",
+    modalId: "exams-cleanings",
     title: "Dental Cleanings",
     description: "Preventive care to keep your teeth and gums healthy.",
     image: images.services.general,
-    icon: "🦷",
   },
   {
     id: "implants",
+    modalId: "missing-teeth",
     title: "Dental Implants",
     description: "Replace missing teeth with strong, natural-looking implants.",
     image: images.services.restorative,
-    icon: "🦷",
   },
   {
     id: "cosmetic",
+    modalId: "teeth-whitening",
     title: "Cosmetic Dentistry",
     description: "Enhance your smile with whitening, veneers & more.",
     image: images.services.cosmetic,
-    icon: "😁",
   },
   {
     id: "invisalign",
+    modalId: "invisalign",
     title: "Invisalign®",
     description: "Straighten your teeth comfortably and discreetly.",
     image: images.services.invisalign,
-    icon: "😬",
   },
 ];
 
@@ -66,7 +66,7 @@ export default function Services() {
 
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#1B69B6] text-[#FFFFFF] text-xs font-extrabold tracking-wide hover:bg-[#FF7A00] transition-colors shadow-md w-fit"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#1B69B6] text-[#FFFFFF] text-xs font-extrabold tracking-wide hover:bg-[#FF7A00] transition-colors shadow-md w-full sm:w-fit"
             >
               <span>View All Services</span>
               <ArrowRight className="w-4 h-4" />
@@ -85,7 +85,7 @@ export default function Services() {
                 className="bg-[#F8FAFC] rounded-2xl p-4 border border-[#E2E8F0] shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
-                  {/* Circular Image Container with Floating Light Blue Icon */}
+                  {/* Service Image */}
                   <div className="relative aspect-square w-full rounded-2xl overflow-hidden mb-4 bg-[#E2E8F0]">
                     <Image
                       src={service.image}
@@ -93,9 +93,6 @@ export default function Services() {
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute top-2.5 left-2.5 w-9 h-9 rounded-full bg-[#EBF3FF] border border-[#1B69B6]/20 flex items-center justify-center text-sm shadow-xs">
-                      {service.icon}
-                    </div>
                   </div>
 
                   <h3 className="font-sans text-base font-extrabold text-[#0B2545] mb-1.5">
@@ -108,7 +105,7 @@ export default function Services() {
                 </div>
 
                 <Link
-                  href="/services"
+                  href={`/services?service=${service.modalId}`}
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B69B6] group-hover:text-[#FF7A00] transition-colors pt-2 border-t border-[#E2E8F0]"
                 >
                   <span>Learn More</span>

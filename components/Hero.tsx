@@ -11,7 +11,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative pt-36 sm:pt-44 lg:pt-52 pb-12 md:pb-24 bg-gradient-to-b from-[#F0F6FF] via-[#FFFFFF] to-[#FFFFFF] overflow-hidden"
+      className="relative pt-32 pb-20 md:pb-24 bg-gradient-to-b from-[#F0F6FF] via-[#FFFFFF] to-[#FFFFFF] overflow-hidden"
     >
       <div className="max-w-[1700px] mx-auto px-6 md:px-12 xl:px-16 2xl:px-20 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -62,7 +62,7 @@ export default function Hero() {
             </div>
 
             {/* Compact CTA Buttons Row */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 max-w-[240px] sm:max-w-none mb-8 sm:mb-10">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 mb-8 sm:mb-10">
               <Link
                 href="/contact"
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-7 sm:py-3.5 rounded-full bg-[#FF7A00] text-[#FFFFFF] text-[11px] sm:text-xs font-extrabold tracking-wide hover:bg-[#1B69B6] transition-all duration-300 shadow-md hover:shadow-lg"

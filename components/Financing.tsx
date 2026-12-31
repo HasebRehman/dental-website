@@ -29,7 +29,7 @@ export default function Financing() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.65 }}
-            className="lg:col-span-5 bg-[#0B2545] text-[#FFFFFF] rounded-3xl p-8 md:p-10 flex flex-col justify-between shadow-xl"
+            className="lg:col-span-5 bg-[#0B2545] text-[#FFFFFF] rounded-3xl px-4 py-8 sm:px-8 md:p-10 flex flex-col justify-between shadow-xl"
           >
             <div>
               <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#93C5FD] block mb-2">
@@ -46,7 +46,7 @@ export default function Financing() {
                     key={item.name}
                     className="bg-[#FFFFFF] rounded-xl p-3 flex items-center justify-center h-14 border border-[#FFFFFF]/20 shadow-xs hover:scale-102 transition-transform"
                   >
-                    <span className="text-xs font-black text-[#0B2545] text-center tracking-tight truncate">
+                    <span className="text-xs font-black text-[#0B2545] text-center tracking-tight leading-tight text-balance">
                       {item.name}
                     </span>
                   </div>
@@ -99,7 +99,7 @@ export default function Financing() {
 
               <Link
                 href="/financial-info"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#1B69B6] text-[#FFFFFF] text-xs font-extrabold tracking-wide hover:bg-[#FF7A00] transition-colors shadow-md"
+                className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#1B69B6] text-[#FFFFFF] text-xs font-extrabold tracking-wide hover:bg-[#FF7A00] transition-colors shadow-md"
               >
                 <span>Learn More About Financing</span>
                 <ArrowRight className="w-4 h-4" />
